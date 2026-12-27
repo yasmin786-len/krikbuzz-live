@@ -1,0 +1,55 @@
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/600.css';
+@import '@fontsource/oswald/700.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+@import 'flag-icons/css/flag-icons.min.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-head: 'Oswald', 'Manrope', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-neon: var(--neon);
+  --color-onneon: #022008;
+}
+
+:root { --bg: #020a11; --ink: #f4fbf8; --mute: #a3b9b8; --panel: rgba(6, 28, 33, .82); --panel2: rgba(2, 14, 20, .92); --line: rgba(45, 212, 170, .26); --neon: #45ff3f; --nav: rgba(1, 9, 15, .94); }
+:root[data-theme='light'] { --bg: #eef6f3; --ink: #06201c; --mute: #486360; --panel: rgba(255, 255, 255, .94); --panel2: #ffffff; --line: rgba(6, 110, 80, .24); --neon: #0a8f2c; --nav: rgba(255, 255, 255, .95); }
+
+html { font-size: 16px; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-sans);
+  background: radial-gradient(900px 500px at 85% -10%, rgba(20, 160, 110, .16), transparent 60%), radial-gradient(700px 500px at 0% 30%, rgba(20, 90, 160, .12), transparent 60%), var(--bg);
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: var(--font-head); letter-spacing: .01em; }
+
+@layer components {
+  .card { background: linear-gradient(155deg, var(--panel), var(--panel2)); border: 1px solid var(--line); border-radius: 1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.25); backdrop-filter: blur(10px); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .65rem 1.25rem; font-weight: 700; border: 1px solid var(--line); cursor: pointer; transition: .18s; }
+  .btn:hover:not(:disabled) { border-color: var(--neon); box-shadow: 0 0 16px color-mix(in srgb, var(--neon) 35%, transparent); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-neon { background: linear-gradient(90deg, var(--neon), #8dff5a); color: #022008; border-color: var(--neon); }
+  .btn-danger { color: #ff6b6b; border-color: rgba(255, 80, 80, .55); background: rgba(120, 10, 20, .25); }
+  .input { width: 100%; background: color-mix(in srgb, var(--bg) 75%, transparent); border: 1px solid var(--line); border-radius: .75rem; padding: .7rem .9rem; color: var(--ink); outline: none; }
+  .input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 20%, transparent); }
+  select.input option { background: var(--bg); }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .chip-on { background: var(--neon); color: #022008; border-color: var(--neon); }
+  .row { border: 1px solid var(--line); border-radius: .8rem; background: color-mix(in srgb, var(--neon) 3%, transparent); }
+  .num { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .neon { color: var(--neon); }
+  .live { background: #e5172f; color: #fff; border-radius: 999px; padding: .15rem .7rem; font-size: .8rem; font-weight: 800; letter-spacing: .05em; white-space: nowrap; }
+}
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
