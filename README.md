@@ -49,7 +49,7 @@ answers from the match figures, and moderation uses a word list.
     npm run dev:server    # terminal 1
     npm run dev:client    # terminal 2
 
-Open **http://localhost:5173** (use `localhost`, not `127.0.0.1`). You should see the login page.
+Open **http://localhost:5174** (use `localhost`, not `127.0.0.1`). You should see the login page.
 
 Sign up, then make yourself admin and reload the page:
 
